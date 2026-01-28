@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bibtex-acquirer"
+version = "0.1.0"
+description = "CLI to search papers by title and append BibTeX entries"
+readme = "README.md"
+requires-python = ">=3.8"
+license = {text = "Apache-2.0"}
+authors = [
+  {name = "Codex"}
+]
+dependencies = [
+  "requests>=2.31.0",
+  "simple-term-menu>=1.6.0",
+  "pyperclip>=1.8.2"
+]
+
+[project.scripts]
+bxa = "bibtex_acquirer.cli:main"
+bxa-ui = "bibtex_acquirer.tui:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
